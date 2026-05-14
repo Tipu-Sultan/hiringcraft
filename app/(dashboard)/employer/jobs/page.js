@@ -72,7 +72,7 @@ export default function EmployerJobsPage() {
             <h1 className="text-2xl font-extrabold mb-1">My Jobs</h1>
             <p style={{ color: 'var(--text-secondary)' }}>{jobs.length} job{jobs.length !== 1 ? 's' : ''} posted</p>
           </div>
-          <Link href="/dashboard/employer/post-job" className="btn-primary flex items-center gap-2 text-sm py-2.5 px-5">
+          <Link href="/employer/post-job" className="btn-primary flex items-center gap-2 text-sm py-2.5 px-5">
             <PlusCircle size={16} />Post a Job
           </Link>
         </div>
@@ -99,7 +99,7 @@ export default function EmployerJobsPage() {
             <Briefcase size={40} className="mx-auto mb-4" style={{ color: 'var(--text-muted)' }} />
             <h3 className="text-lg font-bold mb-2">No jobs found</h3>
             <p className="text-sm mb-6" style={{ color: 'var(--text-secondary)' }}>Post your first job to start finding talent</p>
-            <Link href="/dashboard/employer/post-job" className="btn-primary py-2.5 px-6">Post a Job</Link>
+            <Link href="/employer/post-job" className="btn-primary py-2.5 px-6">Post a Job</Link>
           </div>
         ) : (
           <div className="space-y-3">
@@ -133,12 +133,12 @@ export default function EmployerJobsPage() {
                   </div>
 
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <Link href={`/dashboard/employer/applicants?jobId=${job._id}`}
+                    <Link href={`/employer/applicants?jobId=${job._id}`}
                       className="px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-white/10 transition-colors border"
                       style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
                       <Users size={13} className="inline mr-1" />Applicants
                     </Link>
-                    <Link href={`/dashboard/employer/post-job?edit=${job._id}`}
+                    <Link href={`/employer/post-job?edit=${job._id}`}
                       className="p-2 rounded-lg hover:bg-white/10 transition-colors" title="Edit">
                       <Edit size={15} style={{ color: 'var(--text-muted)' }} />
                     </Link>
