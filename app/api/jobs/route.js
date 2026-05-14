@@ -115,7 +115,7 @@ export async function POST(request) {
       type: 'job_posted',
       title: 'Job Posted Successfully!',
       message: `Your job "${title}" is now live.`,
-      link: `/dashboard/employer/jobs`,
+      link: `/employer/jobs`,
     });
 
     return NextResponse.json({ success: true, job }, { status: 201 });

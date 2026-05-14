@@ -36,7 +36,7 @@ export async function POST(request, context) {
           type: 'system',
           title: '⚠️ High Report Count',
           message: `Employer ${employer.name} has ${employer.reportCount} reports. Consider reviewing.`,
-          link: `/dashboard/admin/users/${employer._id}`,
+          link: `/admin/users/${employer._id}`,
         });
       }
     }

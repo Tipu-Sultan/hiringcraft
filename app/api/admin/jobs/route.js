@@ -67,7 +67,7 @@ export async function PUT(request) {
         type: 'system',
         title: '⚠️ Job Blocked',
         message: `Your job "${job.title}" has been blocked. Reason: ${reason || 'Policy violation'}`,
-        link: '/dashboard/employer/jobs',
+        link: '/employer/jobs',
       });
     } else if (action === 'unblock') {
       job.isBlocked = false;
