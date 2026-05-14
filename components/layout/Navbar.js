@@ -295,7 +295,7 @@ export default function Navbar() {
                           </Link>
 
                           <Link
-                            href="/dashboard/profile"
+                            href="/profile"
                             onClick={() =>
                               setUserDropdown(false)
                             }

@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
 import { useAuth } from '@/hooks/useAuth';
-import { MapPin, Clock, DollarSign, Briefcase, Users, Eye, Star, Zap, AlertTriangle, ChevronLeft, Loader, CheckCircle, Send } from 'lucide-react';
+import { MapPin, Clock, IndianRupee, Briefcase, Users, Eye, Star, Zap, AlertTriangle, ChevronLeft, Loader, CheckCircle, Send } from 'lucide-react';
 import { timeAgo, salaryToText, APPLICATION_STATUSES } from '@/utils/helpers';
 import toast from 'react-hot-toast';
 import Link from 'next/link';
@@ -97,7 +97,7 @@ export default function JobDetailPage() {
   );
 
   const salary = job.salaryMin || job.salaryMax
-    ? `${salaryToText(job.salaryMin)} – ${salaryToText(job.salaryMax)}`
+    ? `${salaryToText(job.salaryMin,job.salaryCurrency)} – ${salaryToText(job.salaryMax,job.salaryCurrency)}`
     : null;
 
   return (
@@ -127,12 +127,12 @@ export default function JobDetailPage() {
                   <p className="text-base font-semibold" style={{ color: '#6c63ff' }}>{job.companyName}</p>
                 </div>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mb-6">
                 {[
                   { icon: MapPin, label: job.location },
                   { icon: Briefcase, label: job.type },
                   { icon: Clock, label: job.experienceLevel },
-                  ...(salary ? [{ icon: DollarSign, label: `${salary}/${job.salaryPeriod || 'yr'}` }] : []),
+                  ...(salary ? [{ icon: IndianRupee, label: `${salary} / ${job.salaryPeriod || 'yr'}` }] : []),
                 ].map(({ icon: Icon, label }, i) => (
                   <div key={i} className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
                     <Icon size={14} style={{ color: '#6c63ff' }} className="flex-shrink-0" />
@@ -218,7 +218,7 @@ export default function JobDetailPage() {
                       <Send size={16} />{user ? 'Apply Now' : 'Sign in to Apply'}
                     </button>
                   ) : (
-                    <p className="text-sm text-center" style={{ color: 'var(--text-muted)' }}>Employers cannot apply to jobs</p>
+                    <p className="text-sm text-center" style={{ color: 'var(--text-muted)' }}>{user.role.charAt(0).toUpperCase() + user.role.slice(1)} cannot apply to jobs</p>
                   )}
                 </>
               )}

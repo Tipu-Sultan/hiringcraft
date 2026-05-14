@@ -49,7 +49,7 @@ export function validatePhone(phone) {
 // Format salary as text
 export function salaryToText(amount, currency = 'USD') {
   if (!amount) return 'Not specified';
-  const formatted = new Intl.NumberFormat('en-US', {
+  const formatted = new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency,
     maximumFractionDigits: 0,

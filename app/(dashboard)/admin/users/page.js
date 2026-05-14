@@ -122,24 +122,41 @@ function AdminUsersContent() {
                     {u.companyName && <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>🏢 {u.companyName}</p>}
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    {u.isBlocked ? (
-                      <button onClick={() => handleAction(u._id, 'unblock')} disabled={actionLoading}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-green-400 hover:bg-green-500/10 transition-colors border border-green-500/30">
-                        <UserCheck size={13} />Unblock
-                      </button>
-                    ) : (
-                      <button onClick={() => setSelectedUser(u)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-red-400 hover:bg-red-500/10 transition-colors border border-red-500/30">
-                        <UserX size={13} />Block
-                      </button>
-                    )}
-                    {!u.isVerified && (
-                      <button onClick={() => handleAction(u._id, 'verify')} disabled={actionLoading}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-blue-400 hover:bg-blue-500/10 transition-colors border border-blue-500/30">
-                        <Shield size={13} />Verify
-                      </button>
-                    )}
-                  </div>
+                  {u.role !== 'admin' && (
+                    <>
+                      {u.isBlocked ? (
+                        <button
+                          onClick={() => handleAction(u._id, 'unblock')}
+                          disabled={actionLoading}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-green-400 hover:bg-green-500/10 transition-colors border border-green-500/30"
+                        >
+                          <UserCheck size={13} />
+                          Unblock
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => setSelectedUser(u)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-red-400 hover:bg-red-500/10 transition-colors border border-red-500/30"
+                        >
+                          <UserX size={13} />
+                          Block
+                        </button>
+                      )}
+                    </>
+                  )}
+
+                  {!u.isVerified && (
+                    <button
+                      onClick={() => handleAction(u._id, 'verify')}
+                      disabled={actionLoading}
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-blue-400 hover:bg-blue-500/10 transition-colors border border-blue-500/30"
+                    >
+                      <Shield size={13} />
+                      Verify
+                    </button>
+                  )}
+
+                </div>
                 </div>
               </div>
             ))}
