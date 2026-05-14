@@ -4,9 +4,9 @@ import { Search, Briefcase, Users, TrendingUp, ArrowRight, Star, Zap, Globe, Shi
 
 export default function HomePage() {
   const stats = [
-    { label: 'Active Jobs', value: '10K+', icon: Briefcase },
-    { label: 'Companies', value: '2K+', icon: Users },
-    { label: 'Hired Monthly', value: '500+', icon: TrendingUp },
+    { label: 'Active Jobs', value: '10+', icon: Briefcase },
+    { label: 'Companies', value: '2+', icon: Users },
+    { label: 'Hired Monthly', value: '5+', icon: TrendingUp },
   ];
 
   const features = [
@@ -73,7 +73,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="py-16 px-4">
+      {/* <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-12">Why HiringCraft?</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -88,8 +88,8 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
-      <section className="py-20 px-4">
+      </section> */}
+      {/* <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto">
           <div className="rounded-3xl p-12 text-center relative overflow-hidden border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
             <div className="absolute inset-0 opacity-20" style={{ background: 'linear-gradient(135deg, #6c63ff20, #e040fb20)' }} />
@@ -103,7 +103,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
       <footer className="py-8 border-t text-center" style={{ borderColor: 'var(--border)' }}>
         <p className="text-sm" style={{ color: 'var(--text-muted)' }}>© 2024 HiringCraft. All rights reserved.</p>
       </footer>
