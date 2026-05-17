@@ -133,7 +133,7 @@ function ChatContent() {
 
   return (
     <DashboardLayout>
-      <div className="flex h-[calc(100vh-0px)] lg:h-screen overflow-hidden" style={{ maxHeight: 'calc(100vh - 64px)' }}>
+      <div className="flex h-[calc(100vh-0px)] lg:h-screen overflow-hidden" style={{ maxHeight: 'calc(100vh - 10px)' }}>
         {/* Conversations Sidebar */}
         <div className={`${activeConversation ? 'hidden lg:flex' : 'flex'} w-full lg:w-80 flex-col border-r`} style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}>
           <div className="p-4 border-b" style={{ borderColor: 'var(--border)' }}>

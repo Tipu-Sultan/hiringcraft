@@ -35,7 +35,7 @@ export default function LoginPage() {
       }
       login(data.token, data.user);
       toast.success(`Welcome back, ${data.user.name.split(' ')[0]}! 👋`);
-      const redirect = data.user.role === 'employer' ? '/employer' : data.user.role === 'admin' ? '/admin' : '/dashboard';
+      const redirect = data.user.role === 'employer' ? '/employer' : data.user.role === 'admin' ? '/admin' : '/jobs';
       router.push(redirect);
     } catch (err) {
       toast.error(err.message);

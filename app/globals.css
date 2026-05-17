@@ -69,18 +69,33 @@ body {
     @apply card hover:border-violet-500/40 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/10;
   }
   .input-field {
-    @apply w-full px-4 py-3 rounded-xl border bg-transparent text-sm outline-none transition-all duration-200 focus:ring-2;
-    border-color: var(--border);
-    color: var(--text-primary);
-  }
-  .input-field:focus {
-    border-color: var(--accent);
-    ring-color: var(--accent);
-    ring-opacity: 0.2;
-  }
-  .input-field::placeholder {
-    color: var(--text-muted);
-  }
+  @apply w-full px-4 py-3 rounded-xl border bg-transparent text-sm outline-none transition-all duration-200 focus:ring-2;
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+/* Focus */
+.input-field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+}
+
+/* Placeholder */
+.input-field::placeholder {
+  color: var(--text-muted);
+}
+
+/* Select dropdown */
+select.input-field {
+  background-color: var(--card-bg); /* or #111827 */
+  color: var(--text-primary);
+}
+
+/* Dropdown options */
+select.input-field option {
+  background-color: #111827; /* dark bg */
+  color: #ffffff; /* white text */
+}
   .badge {
     @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
   }
